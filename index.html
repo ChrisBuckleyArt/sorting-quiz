@@ -144,7 +144,7 @@
       transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
       box-shadow: 0 4px 16px rgba(201, 162, 75, 0.25);
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
 
     .btn-primary:hover {
@@ -165,7 +165,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
 
     .btn-secondary:hover:not(:disabled) {
@@ -249,7 +249,7 @@
       text-align: left;
       transition: all 0.16s ease;
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
 
     .likert-btn:hover {
@@ -420,7 +420,7 @@
         </div>
       </div>
 
-      <button id="start-btn" class="btn-primary">Begin Assessment</button>
+      <button type="button" id="start-btn" class="btn-primary" onclick="beginAssessment()">Begin Assessment</button>
     </div>
 
     <!-- Quiz Screen -->
@@ -439,30 +439,30 @@
       <div id="question-text" class="question-text">Loading statement...</div>
 
       <div class="likert-options" id="likert-options">
-        <button class="likert-btn" data-value="1">
+        <button type="button" class="likert-btn" data-value="1" onclick="selectAnswer(1)">
           <span class="likert-num">1</span>
           <span class="likert-label">Strongly Disagree</span>
         </button>
-        <button class="likert-btn" data-value="2">
+        <button type="button" class="likert-btn" data-value="2" onclick="selectAnswer(2)">
           <span class="likert-num">2</span>
           <span class="likert-label">Disagree</span>
         </button>
-        <button class="likert-btn" data-value="3">
+        <button type="button" class="likert-btn" data-value="3" onclick="selectAnswer(3)">
           <span class="likert-num">3</span>
           <span class="likert-label">Neutral / Neither Agree nor Disagree</span>
         </button>
-        <button class="likert-btn" data-value="4">
+        <button type="button" class="likert-btn" data-value="4" onclick="selectAnswer(4)">
           <span class="likert-num">4</span>
           <span class="likert-label">Agree</span>
         </button>
-        <button class="likert-btn" data-value="5">
+        <button type="button" class="likert-btn" data-value="5" onclick="selectAnswer(5)">
           <span class="likert-num">5</span>
           <span class="likert-label">Strongly Agree</span>
         </button>
       </div>
 
       <div class="nav-footer">
-        <button id="prev-btn" class="btn-secondary" disabled>&larr; Previous Item</button>
+        <button type="button" id="prev-btn" class="btn-secondary" onclick="goPrevious()" disabled>&larr; Previous Item</button>
         <span style="font-size: 0.78rem; color: var(--text-muted);">Select a rating to advance</span>
       </div>
     </div>
@@ -488,8 +488,8 @@
       </div>
 
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
-        <button id="copy-result-btn" class="btn-primary">Copy Summary to Share</button>
-        <button id="retake-btn" class="btn-secondary">Retake Inventory</button>
+        <button type="button" id="copy-result-btn" class="btn-primary" onclick="copySummary()">Copy Summary to Share</button>
+        <button type="button" id="retake-btn" class="btn-secondary" onclick="retakeQuiz()">Retake Inventory</button>
       </div>
       <div id="copy-feedback" style="text-align: center; font-size: 0.82rem; color: var(--gold-light); margin-top: 10px; min-height: 20px;"></div>
     </div>
@@ -630,22 +630,22 @@
 
     const houseProfiles = {
       Gryffindor: {
-        motto: '"Where dwell the brave at heart"',
+        motto: "\"Where dwell the brave at heart\"",
         color: "#d9383a",
         summary: "Your psychometric profile is anchored by high Extraversion, Behavioral Spontaneity, and Emotional Resilience. In Five-Factor terms, you combine social assertiveness and excitement-seeking with low threat sensitivity—meaning you metabolize pressure into immediate, decisive action rather than hesitation. You are wired to confront injustice head-on, rally others in uncertain situations, and trust your instincts when the stakes are highest."
       },
       Ravenclaw: {
-        motto: '"Wit beyond measure is man's greatest treasure"',
+        motto: "\"Wit beyond measure is man's greatest treasure\"",
         color: "#4a77d4",
         summary: "Your psychometric profile is dominated by elevated Openness to Experience paired with strong cognitive discipline. In Five-Factor terms, you exhibit high epistemic curiosity, abstract reasoning, and a preference for originality over convention. Rather than rushing into action on impulse or chasing external status, you are driven to deconstruct complex systems, seek truth for its own sake, and solve problems through intellectual synthesis."
       },
       Hufflepuff: {
-        motto: '"Those patient Hufflepuffs are true and unafraid of toil"',
+        motto: "\"Those patient Hufflepuffs are true and unafraid of toil\"",
         color: "#e6b83a",
         summary: "Your psychometric profile reflects a rare, stabilizing combination of high Agreeableness and high Conscientiousness. In Five-Factor terms, you score strongly on altruism, fairness, and interpersonal trust while maintaining steady self-discipline and follow-through. You build enduring coalitions not through dominance or manipulation, but through radical reliability, empathy, and quiet persistence."
       },
       Slytherin: {
-        motto: '"Those cunning folk use any means to achieve their ends"',
+        motto: "\"Those cunning folk use any means to achieve their ends\"",
         color: "#2e8b57",
         summary: "Your psychometric profile is characterized by high Achievement-Striving (Conscientiousness) paired with lower Agreeableness and strong strategic autonomy. In Five-Factor terms, you are goal-directed, pragmatic, and comfortable navigating competitive hierarchies without needing universal approval. You excel at reading leverage, maintaining composure under scrutiny, and executing long-term plans with precision."
       }
@@ -653,76 +653,62 @@
 
     let currentIndex = 0;
     const answers = new Array(questions.length).fill(null);
+    let latestShareText = "";
 
-    const introScreen = document.getElementById("intro-screen");
-    const quizScreen = document.getElementById("quiz-screen");
-    const resultsScreen = document.getElementById("results-screen");
-
-    const startBtn = document.getElementById("start-btn");
-    const prevBtn = document.getElementById("prev-btn");
-    const retakeBtn = document.getElementById("retake-btn");
-    const copyResultBtn = document.getElementById("copy-result-btn");
-
-    const questionCounter = document.getElementById("question-counter");
-    const progressPercent = document.getElementById("progress-percent");
-    const progressFill = document.getElementById("progress-fill");
-    const domainBadge = document.getElementById("domain-badge");
-    const questionText = document.getElementById("question-text");
-    const likertButtons = document.querySelectorAll(".likert-btn");
-
-    startBtn.addEventListener("click", () => {
-      introScreen.classList.add("hidden");
-      quizScreen.classList.remove("hidden");
+    function beginAssessment() {
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
       renderQuestion();
-    });
+    }
 
-    prevBtn.addEventListener("click", () => {
+    function goPrevious() {
       if (currentIndex > 0) {
         currentIndex--;
         renderQuestion();
       }
-    });
+    }
 
-    likertButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = parseInt(btn.getAttribute("data-value"), 10);
-        answers[currentIndex] = val;
+    function selectAnswer(val) {
+      answers[currentIndex] = val;
 
-        likertButtons.forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
-
-        setTimeout(() => {
-          if (currentIndex < questions.length - 1) {
-            currentIndex++;
-            renderQuestion();
-          } else {
-            calculateAndShowResults();
-          }
-        }, 180);
+      const buttons = document.querySelectorAll(".likert-btn");
+      buttons.forEach((b) => {
+        const bVal = parseInt(b.getAttribute("data-value"), 10);
+        b.classList.toggle("selected", bVal === val);
       });
-    });
 
-    retakeBtn.addEventListener("click", () => {
+      setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          calculateAndShowResults();
+        }
+      }, 180);
+    }
+
+    function retakeQuiz() {
       answers.fill(null);
       currentIndex = 0;
       document.getElementById("copy-feedback").textContent = "";
-      resultsScreen.classList.add("hidden");
-      introScreen.classList.remove("hidden");
-    });
+      document.getElementById("results-screen").classList.add("hidden");
+      document.getElementById("intro-screen").classList.remove("hidden");
+    }
 
     function renderQuestion() {
       const q = questions[currentIndex];
-      questionCounter.textContent = "Item " + (currentIndex + 1) + " of " + questions.length;
+      document.getElementById("question-counter").textContent = "Item " + (currentIndex + 1) + " of " + questions.length;
       const pct = Math.round((currentIndex / questions.length) * 100);
-      progressPercent.textContent = pct + "% Complete";
-      progressFill.style.width = pct + "%";
+      document.getElementById("progress-percent").textContent = pct + "% Complete";
+      document.getElementById("progress-fill").style.width = pct + "%";
 
-      domainBadge.textContent = q.facet;
-      questionText.textContent = '"' + q.text + '"';
+      document.getElementById("domain-badge").textContent = q.facet;
+      document.getElementById("question-text").textContent = '"' + q.text + '"';
 
-      prevBtn.disabled = currentIndex === 0;
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
 
-      likertButtons.forEach((btn) => {
+      const buttons = document.querySelectorAll(".likert-btn");
+      buttons.forEach((btn) => {
         const val = parseInt(btn.getAttribute("data-value"), 10);
         btn.classList.toggle("selected", answers[currentIndex] === val);
       });
@@ -769,8 +755,8 @@
       const runnerUp = houseScores[1];
       const profile = houseProfiles[winner.name];
 
-      quizScreen.classList.add("hidden");
-      resultsScreen.classList.remove("hidden");
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("results-screen").classList.remove("hidden");
 
       const titleEl = document.getElementById("sorted-house-title");
       titleEl.textContent = winner.name;
@@ -819,21 +805,24 @@
         '</div>'
       ).join("");
 
-      copyResultBtn.onclick = () => {
-        const shareText =
-          "Hogwarts Psychometric Sorting (OCEAN-25)\n" +
-          "Primary House: " + winner.name + " (" + winner.score + "%)\n" +
-          "Secondary House: " + runnerUp.name + " (" + runnerUp.score + "%)\n" +
-          "• Boldness/Extraversion: " + norm.E + "%\n" +
-          "• Spontaneity/Daring: " + norm.I + "%\n" +
-          "• Openness/Intellect: " + norm.O + "%\n" +
-          "• Conscientiousness: " + norm.C + "%\n" +
-          "• Agreeableness: " + norm.A + "%\n" +
-          "• Emotional Composure: " + norm.S + "%";
-        navigator.clipboard.writeText(shareText).then(() => {
+      latestShareText =
+        "Hogwarts Psychometric Sorting (OCEAN-25)\n" +
+        "Primary House: " + winner.name + " (" + winner.score + "%)\n" +
+        "Secondary House: " + runnerUp.name + " (" + runnerUp.score + "%)\n" +
+        "• Boldness/Extraversion: " + norm.E + "%\n" +
+        "• Spontaneity/Daring: " + norm.I + "%\n" +
+        "• Openness/Intellect: " + norm.O + "%\n" +
+        "• Conscientiousness: " + norm.C + "%\n" +
+        "• Agreeableness: " + norm.A + "%\n" +
+        "• Emotional Composure: " + norm.S + "%";
+    }
+
+    function copySummary() {
+      if (navigator.clipboard && latestShareText) {
+        navigator.clipboard.writeText(latestShareText).then(() => {
           document.getElementById("copy-feedback").textContent = "Psychometric summary copied to clipboard!";
         });
-      };
+      }
     }
   </script>
 </body>
