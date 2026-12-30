@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hogwarts Psychometric Sorting Inventory (OCEAN-25)</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg-deep: #0b0d13;
@@ -14,13 +11,9 @@
       --bg-card-elevated: #191f2e;
       --gold-primary: #c9a24b;
       --gold-light: #e5c675;
-      --gold-dim: rgba(201, 162, 75, 0.25);
+      --gold-dim: rgba(201, 162, 75, 0.28);
       --text-main: #eae6df;
       --text-muted: #9aa0b0;
-      --gryffindor: #ae0001;
-      --slytherin: #1a472a;
-      --ravenclaw: #0e1a40;
-      --hufflepuff: #ecb939;
     }
 
     * {
@@ -32,10 +25,10 @@
     body {
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(201, 162, 75, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 50% 0%, rgba(201, 162, 75, 0.09) 0%, transparent 60%),
         radial-gradient(circle at 85% 85%, rgba(28, 38, 66, 0.35) 0%, transparent 50%);
       color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -63,12 +56,12 @@
       left: 8px;
       right: 8px;
       bottom: 8px;
-      border: 1px solid rgba(201, 162, 75, 0.12);
+      border: 1px solid rgba(201, 162, 75, 0.14);
       border-radius: 4px;
       pointer-events: none;
     }
 
-    header {
+    .header-box {
       text-align: center;
       margin-bottom: 28px;
       border-bottom: 1px solid var(--gold-dim);
@@ -81,12 +74,12 @@
       text-transform: uppercase;
       color: var(--gold-primary);
       margin-bottom: 8px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     h1 {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
       font-weight: 700;
       color: var(--text-main);
       letter-spacing: 0.04em;
@@ -94,8 +87,9 @@
     }
 
     .description {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.15rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 1.08rem;
       color: var(--text-muted);
       max-width: 580px;
       margin: 0 auto;
@@ -116,16 +110,17 @@
 
     .method-card {
       background: var(--bg-card-elevated);
-      border: 1px solid rgba(201, 162, 75, 0.18);
+      border: 1px solid rgba(201, 162, 75, 0.2);
       padding: 14px 16px;
       border-radius: 6px;
     }
 
     .method-card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 0.92rem;
       color: var(--gold-light);
       margin-bottom: 4px;
+      letter-spacing: 0.03em;
     }
 
     .method-card p {
@@ -139,7 +134,7 @@
       color: #0b0d13;
       border: none;
       padding: 14px 34px;
-      font-family: 'Cinzel', serif;
+      font-family: Georgia, "Times New Roman", Times, serif;
       font-weight: 700;
       font-size: 0.95rem;
       letter-spacing: 0.1em;
@@ -161,7 +156,7 @@
     .btn-secondary {
       background: transparent;
       color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 10px 20px;
       font-size: 0.82rem;
       letter-spacing: 0.06em;
@@ -200,7 +195,7 @@
     .progress-track {
       width: 100%;
       height: 5px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -225,13 +220,13 @@
     }
 
     .question-text {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
-      font-weight: 600;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+      font-weight: 400;
       color: var(--text-main);
       min-height: 84px;
       margin-bottom: 28px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .likert-options {
@@ -246,7 +241,7 @@
       align-items: center;
       width: 100%;
       background: var(--bg-card-elevated);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 14px 18px;
       border-radius: 6px;
       color: var(--text-main);
@@ -259,14 +254,14 @@
 
     .likert-btn:hover {
       border-color: var(--gold-primary);
-      background: rgba(201, 162, 75, 0.08);
+      background: rgba(201, 162, 75, 0.09);
       transform: translateX(3px);
     }
 
     .likert-btn.selected {
       border-color: var(--gold-light);
-      background: rgba(201, 162, 75, 0.16);
-      box-shadow: 0 0 15px rgba(201, 162, 75, 0.15);
+      background: rgba(201, 162, 75, 0.18);
+      box-shadow: 0 0 15px rgba(201, 162, 75, 0.16);
     }
 
     .likert-num {
@@ -277,7 +272,7 @@
       height: 28px;
       border-radius: 50%;
       border: 1px solid var(--gold-dim);
-      font-family: 'Cinzel', serif;
+      font-family: Georgia, "Times New Roman", Times, serif;
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--gold-light);
@@ -299,17 +294,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 18px;
     }
 
     .result-header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .sorted-house-title {
-      font-family: 'Cinzel', serif;
+      font-family: Georgia, "Times New Roman", Times, serif;
       font-size: clamp(2rem, 5vw, 2.8rem);
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -318,9 +313,9 @@
     }
 
     .house-motto {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: Georgia, "Times New Roman", Times, serif;
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--gold-light);
       margin-bottom: 16px;
     }
@@ -337,9 +332,9 @@
     }
 
     .section-heading {
-      font-family: 'Cinzel', serif;
+      font-family: Georgia, "Times New Roman", Times, serif;
       font-size: 0.95rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold-primary);
       margin-bottom: 14px;
@@ -365,7 +360,7 @@
     .bar-track {
       width: 100%;
       height: 8px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 4px;
       overflow: hidden;
     }
@@ -380,7 +375,7 @@
       display: none !important;
     }
 
-    footer {
+    .footer-note {
       margin-top: 20px;
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -397,11 +392,449 @@
 </head>
 <body>
 
-  <main class="container">
-    <header>
+  <div class="container">
+    <div class="header-box">
       <div class="subtitle-top">Department of Magical Psychometrics</div>
       <h1>Hogwarts Sorting Inventory</h1>
       <p class="description">A 25-item Big Five (OCEAN) personality assessment measuring cognitive style, moral courage, behavioral spontaneity, and interpersonal orientation.</p>
-    </header>
+    </div>
 
     <!-- Intro Screen -->
+    <div id="intro-screen" class="intro-box">
+      <p style="color: var(--text-main); max-width: 600px; margin: 0 auto; font-size: 0.95rem;">
+        Rather than relying on superficial preferences, this instrument evaluates five empirical personality dimensions—including <em>Assertiveness, Excitement-Seeking, Deliberation, Intellect,</em> and <em>Agreeableness</em>—to determine your primary and secondary Hogwarts House alignments.
+      </p>
+
+      <div class="methodology-grid">
+        <div class="method-card">
+          <h3>25 Clinical Items</h3>
+          <p>Calibrated across a standardized 5-point Likert response scale.</p>
+        </div>
+        <div class="method-card">
+          <h3>Facet-Level Scoring</h3>
+          <p>Captures boldness, impulsivity, curiosity, diligence, and empathy.</p>
+        </div>
+        <div class="method-card">
+          <h3>Percentile Breakdown</h3>
+          <p>Reveals exact affinity scores across all four houses and OCEAN traits.</p>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn-primary">Begin Assessment</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="question-counter">Item 1 of 25</span>
+          <span id="progress-percent">0% Complete</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="domain-badge" class="domain-badge">Facet: Assertiveness</div>
+      <div id="question-text" class="question-text">Loading statement...</div>
+
+      <div class="likert-options" id="likert-options">
+        <button class="likert-btn" data-value="1">
+          <span class="likert-num">1</span>
+          <span class="likert-label">Strongly Disagree</span>
+        </button>
+        <button class="likert-btn" data-value="2">
+          <span class="likert-num">2</span>
+          <span class="likert-label">Disagree</span>
+        </button>
+        <button class="likert-btn" data-value="3">
+          <span class="likert-num">3</span>
+          <span class="likert-label">Neutral / Neither Agree nor Disagree</span>
+        </button>
+        <button class="likert-btn" data-value="4">
+          <span class="likert-num">4</span>
+          <span class="likert-label">Agree</span>
+        </button>
+        <button class="likert-btn" data-value="5">
+          <span class="likert-num">5</span>
+          <span class="likert-label">Strongly Agree</span>
+        </button>
+      </div>
+
+      <div class="nav-footer">
+        <button id="prev-btn" class="btn-secondary" disabled>&larr; Previous Item</button>
+        <span style="font-size: 0.78rem; color: var(--text-muted);">Select a rating to advance</span>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="hidden">
+      <div class="result-header">
+        <div class="subtitle-top">Primary Psychometric Placement</div>
+        <h2 id="sorted-house-title" class="sorted-house-title">Gryffindor</h2>
+        <div id="house-motto" class="house-motto">"Where dwell the brave at heart"</div>
+      </div>
+
+      <div id="clinical-summary" class="clinical-summary"></div>
+
+      <div class="bar-group">
+        <h3 class="section-heading">Hogwarts House Affinity Profile</h3>
+        <div id="house-bars"></div>
+      </div>
+
+      <div class="bar-group">
+        <h3 class="section-heading">Big Five (OCEAN) &amp; Behavioral Facet Scores</h3>
+        <div id="trait-bars"></div>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
+        <button id="copy-result-btn" class="btn-primary">Copy Summary to Share</button>
+        <button id="retake-btn" class="btn-secondary">Retake Inventory</button>
+      </div>
+      <div id="copy-feedback" style="text-align: center; font-size: 0.82rem; color: var(--gold-light); margin-top: 10px; min-height: 20px;"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Psychometric Hogwarts Sorting Inventory &bull; Grounded in Five-Factor Personality Theory (OCEAN)
+  </div>
+
+  <script>
+    const questions = [
+      {
+        facet: "Extraversion • Social Assertiveness",
+        text: "When a group hesitates during a crisis, I instinctively step forward to take charge and direct others.",
+        weights: { E: 1.0, S: 0.4 }
+      },
+      {
+        facet: "Behavioral Impulsivity • Action Orientation",
+        text: "I frequently act on gut instinct in high-stakes moments rather than pausing to weigh every possible consequence.",
+        weights: { I: 1.0, E: 0.5, C: -0.4 }
+      },
+      {
+        facet: "Extraversion • Excitement-Seeking",
+        text: "I feel most alive when I am in the middle of intense action, high energy, and unpredictable challenges.",
+        weights: { E: 1.0, I: 0.7 }
+      },
+      {
+        facet: "Moral Courage • Non-Conformity",
+        text: "I will openly confront authority or break an established rule immediately if I believe an injustice is occurring.",
+        weights: { E: 0.8, I: 0.6, A: -0.2 }
+      },
+      {
+        facet: "Extraversion • Interpersonal Enthusiasm",
+        text: "I draw noticeable energy from lively social gatherings, spirited debates, and rallying people around a shared cause.",
+        weights: { E: 1.0, A: 0.3 }
+      },
+      {
+        facet: "Impulsivity • Risk Tolerance",
+        text: "When faced with a daring leap or a risky shortcut, I tend to commit first and figure out the landing mid-air.",
+        weights: { I: 1.0, E: 0.6, S: 0.3, C: -0.5 }
+      },
+      {
+        facet: "Emotional Stability • Threat Composure",
+        text: "Even when facing physical danger or severe pressure, my mind stays remarkably steady rather than freezing in panic.",
+        weights: { S: 1.0, E: 0.3 }
+      },
+      {
+        facet: "Emotional Stability • Resilience",
+        text: "I recover rapidly from public embarrassment, intense conflict, or sudden setbacks.",
+        weights: { S: 1.0 }
+      },
+      {
+        facet: "Emotional Stability • Grit Under Duress",
+        text: "Fear rarely prevents me from doing something I have decided is necessary.",
+        weights: { S: 1.0, E: 0.4 }
+      },
+      {
+        facet: "Emotional Stability • Affective Control",
+        text: "I rarely ruminate over worst-case scenarios or allow anxiety to paralyze my decision-making.",
+        weights: { S: 1.0 }
+      },
+      {
+        facet: "Openness • Intellectual Curiosity",
+        text: "I am deeply drawn to complex theoretical puzzles and obscure knowledge, even when they have no practical payoff.",
+        weights: { O: 1.0 }
+      },
+      {
+        facet: "Openness • Unconventional Thinking",
+        text: "I prefer inventing an original, unorthodox solution over following a proven, traditional method.",
+        weights: { O: 1.0, I: 0.2 }
+      },
+      {
+        facet: "Openness • Cognitive Complexity",
+        text: "I enjoy questioning fundamental assumptions and exploring philosophical paradoxes.",
+        weights: { O: 1.0 }
+      },
+      {
+        facet: "Openness • Aesthetic & Conceptual Depth",
+        text: "I spend considerable time immersed in abstract ideas, vivid mental simulations, or creative world-building.",
+        weights: { O: 1.0 }
+      },
+      {
+        facet: "Openness • Epistemic Drive",
+        text: "Realizing I was wrong about a complex topic excites me because it means I have learned something deeper.",
+        weights: { O: 1.0, S: 0.2 }
+      },
+      {
+        facet: "Conscientiousness • Achievement Striving",
+        text: "I set ambitious long-term benchmarks for myself and relentlessly organize my efforts to surpass them.",
+        weights: { C: 1.0 }
+      },
+      {
+        facet: "Conscientiousness • Deliberation",
+        text: "Before making a major move, I prefer to map out contingencies and anticipate how others will react.",
+        weights: { C: 1.0, I: -0.6 }
+      },
+      {
+        facet: "Conscientiousness • Duty & Reliability",
+        text: "When I give my word or accept a responsibility, people can count on me to follow through regardless of personal cost.",
+        weights: { C: 1.0, A: 0.3 }
+      },
+      {
+        facet: "Conscientiousness • Self-Discipline",
+        text: "I consistently push through tedious, difficult preparation when it is required to master a skill.",
+        weights: { C: 1.0 }
+      },
+      {
+        facet: "Conscientiousness • Strategic Focus",
+        text: "I keep my eyes fixed on ultimate objectives and rarely let momentary distractions derail my momentum.",
+        weights: { C: 1.0, I: -0.3 }
+      },
+      {
+        facet: "Agreeableness • Altruism & Inclusion",
+        text: "I go out of my way to protect vulnerable people and ensure no one in a group is overlooked or treated unfairly.",
+        weights: { A: 1.0 }
+      },
+      {
+        facet: "Agreeableness • Cooperative Harmony",
+        text: "Maintaining genuine trust and loyalty among my peers matters far more to me than personal status or recognition.",
+        weights: { A: 1.0 }
+      },
+      {
+        facet: "Agreeableness (Reversed) • Competitive Drive",
+        text: "In competitive environments, I am comfortable bending unwritten rules or leveraging advantage to come out on top.",
+        weights: { A: -1.0, C: 0.4, I: 0.2 }
+      },
+      {
+        facet: "Agreeableness • Empathetic Concern",
+        text: "I feel a strong emotional pull to comfort and support friends who are struggling, even when I am busy.",
+        weights: { A: 1.0 }
+      },
+      {
+        facet: "Agreeableness (Reversed) • Strategic Pragmatism",
+        text: "When making tough decisions, I prioritize objective outcomes and personal advancement over keeping everyone happy.",
+        weights: { A: -1.0, C: 0.4 }
+      }
+    ];
+
+    const houseProfiles = {
+      Gryffindor: {
+        motto: '"Where dwell the brave at heart"',
+        color: "#d9383a",
+        summary: "Your psychometric profile is anchored by high Extraversion, Behavioral Spontaneity, and Emotional Resilience. In Five-Factor terms, you combine social assertiveness and excitement-seeking with low threat sensitivity—meaning you metabolize pressure into immediate, decisive action rather than hesitation. You are wired to confront injustice head-on, rally others in uncertain situations, and trust your instincts when the stakes are highest."
+      },
+      Ravenclaw: {
+        motto: '"Wit beyond measure is man's greatest treasure"',
+        color: "#4a77d4",
+        summary: "Your psychometric profile is dominated by elevated Openness to Experience paired with strong cognitive discipline. In Five-Factor terms, you exhibit high epistemic curiosity, abstract reasoning, and a preference for originality over convention. Rather than rushing into action on impulse or chasing external status, you are driven to deconstruct complex systems, seek truth for its own sake, and solve problems through intellectual synthesis."
+      },
+      Hufflepuff: {
+        motto: '"Those patient Hufflepuffs are true and unafraid of toil"',
+        color: "#e6b83a",
+        summary: "Your psychometric profile reflects a rare, stabilizing combination of high Agreeableness and high Conscientiousness. In Five-Factor terms, you score strongly on altruism, fairness, and interpersonal trust while maintaining steady self-discipline and follow-through. You build enduring coalitions not through dominance or manipulation, but through radical reliability, empathy, and quiet persistence."
+      },
+      Slytherin: {
+        motto: '"Those cunning folk use any means to achieve their ends"',
+        color: "#2e8b57",
+        summary: "Your psychometric profile is characterized by high Achievement-Striving (Conscientiousness) paired with lower Agreeableness and strong strategic autonomy. In Five-Factor terms, you are goal-directed, pragmatic, and comfortable navigating competitive hierarchies without needing universal approval. You excel at reading leverage, maintaining composure under scrutiny, and executing long-term plans with precision."
+      }
+    };
+
+    let currentIndex = 0;
+    const answers = new Array(questions.length).fill(null);
+
+    const introScreen = document.getElementById("intro-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const retakeBtn = document.getElementById("retake-btn");
+    const copyResultBtn = document.getElementById("copy-result-btn");
+
+    const questionCounter = document.getElementById("question-counter");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressFill = document.getElementById("progress-fill");
+    const domainBadge = document.getElementById("domain-badge");
+    const questionText = document.getElementById("question-text");
+    const likertButtons = document.querySelectorAll(".likert-btn");
+
+    startBtn.addEventListener("click", () => {
+      introScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    likertButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = parseInt(btn.getAttribute("data-value"), 10);
+        answers[currentIndex] = val;
+
+        likertButtons.forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+
+        setTimeout(() => {
+          if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            calculateAndShowResults();
+          }
+        }, 180);
+      });
+    });
+
+    retakeBtn.addEventListener("click", () => {
+      answers.fill(null);
+      currentIndex = 0;
+      document.getElementById("copy-feedback").textContent = "";
+      resultsScreen.classList.add("hidden");
+      introScreen.classList.remove("hidden");
+    });
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      questionCounter.textContent = "Item " + (currentIndex + 1) + " of " + questions.length;
+      const pct = Math.round((currentIndex / questions.length) * 100);
+      progressPercent.textContent = pct + "% Complete";
+      progressFill.style.width = pct + "%";
+
+      domainBadge.textContent = q.facet;
+      questionText.textContent = '"' + q.text + '"';
+
+      prevBtn.disabled = currentIndex === 0;
+
+      likertButtons.forEach((btn) => {
+        const val = parseInt(btn.getAttribute("data-value"), 10);
+        btn.classList.toggle("selected", answers[currentIndex] === val);
+      });
+    }
+
+    function calculateAndShowResults() {
+      const raw = { O: 0, C: 0, E: 0, A: 0, S: 0, I: 0 };
+      const minPossible = { O: 0, C: 0, E: 0, A: 0, S: 0, I: 0 };
+      const maxPossible = { O: 0, C: 0, E: 0, A: 0, S: 0, I: 0 };
+
+      questions.forEach((q, idx) => {
+        const ans = answers[idx] || 3;
+        for (const [trait, weight] of Object.entries(q.weights)) {
+          raw[trait] += ans * weight;
+          if (weight > 0) {
+            minPossible[trait] += 1 * weight;
+            maxPossible[trait] += 5 * weight;
+          } else {
+            minPossible[trait] += 5 * weight;
+            maxPossible[trait] += 1 * weight;
+          }
+        }
+      });
+
+      const norm = {};
+      for (const trait of Object.keys(raw)) {
+        const span = maxPossible[trait] - minPossible[trait];
+        norm[trait] = span === 0 ? 50 : Math.round(((raw[trait] - minPossible[trait]) / span) * 100);
+      }
+
+      const gryffScore = Math.round(norm.E * 0.45 + norm.I * 0.30 + norm.S * 0.25);
+      const ravenScore = Math.round(norm.O * 0.65 + norm.C * 0.25 + (100 - norm.I) * 0.10);
+      const huffScore = Math.round(norm.A * 0.55 + norm.C * 0.30 + norm.S * 0.15);
+      const slythScore = Math.round(norm.C * 0.45 + (100 - norm.A) * 0.40 + norm.S * 0.15);
+
+      const houseScores = [
+        { name: "Gryffindor", score: gryffScore, color: houseProfiles.Gryffindor.color },
+        { name: "Ravenclaw", score: ravenScore, color: houseProfiles.Ravenclaw.color },
+        { name: "Hufflepuff", score: huffScore, color: houseProfiles.Hufflepuff.color },
+        { name: "Slytherin", score: slythScore, color: houseProfiles.Slytherin.color }
+      ].sort((a, b) => b.score - a.score);
+
+      const winner = houseScores[0];
+      const runnerUp = houseScores[1];
+      const profile = houseProfiles[winner.name];
+
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      const titleEl = document.getElementById("sorted-house-title");
+      titleEl.textContent = winner.name;
+      titleEl.style.color = profile.color;
+
+      document.getElementById("house-motto").textContent = profile.motto;
+
+      const hatStallNote = (winner.score - runnerUp.score <= 4)
+        ? " <strong>(Hatstall Alert:</strong> Your profile shows a near-tie with <strong>" + runnerUp.name + "</strong> at " + runnerUp.score + "%, indicating strong dual-house traits.<strong>)</strong>"
+        : " Your secondary alignment is <strong>" + runnerUp.name + "</strong> (" + runnerUp.score + "%).";
+
+      document.getElementById("clinical-summary").innerHTML = profile.summary + hatStallNote;
+
+      const houseBarsEl = document.getElementById("house-bars");
+      houseBarsEl.innerHTML = houseScores.map(h =>
+        '<div class="bar-row">' +
+          '<div class="bar-label-row">' +
+            '<strong>' + h.name + '</strong>' +
+            '<span>' + h.score + '% Affinity</span>' +
+          '</div>' +
+          '<div class="bar-track">' +
+            '<div class="bar-fill" style="width: ' + h.score + '%; background: ' + h.color + ';"></div>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+
+      const traitList = [
+        { label: "Extraversion & Boldness (Assertiveness / Social Energy)", val: norm.E },
+        { label: "Behavioral Spontaneity & Risk-Taking (Impulsivity Facet)", val: norm.I },
+        { label: "Openness to Experience (Intellect & Curiosity)", val: norm.O },
+        { label: "Conscientiousness (Ambition, Grit & Deliberation)", val: norm.C },
+        { label: "Agreeableness (Empathy, Fairness & Cooperation)", val: norm.A },
+        { label: "Emotional Stability (Stress Resilience / Low Neuroticism)", val: norm.S }
+      ];
+
+      const traitBarsEl = document.getElementById("trait-bars");
+      traitBarsEl.innerHTML = traitList.map(t =>
+        '<div class="bar-row">' +
+          '<div class="bar-label-row">' +
+            '<span>' + t.label + '</span>' +
+            '<span style="color: var(--gold-light);">' + t.val + 'th Percentile</span>' +
+          '</div>' +
+          '<div class="bar-track">' +
+            '<div class="bar-fill" style="width: ' + t.val + '%; background: linear-gradient(90deg, #9c782c, #e5c675);"></div>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+
+      copyResultBtn.onclick = () => {
+        const shareText =
+          "Hogwarts Psychometric Sorting (OCEAN-25)\n" +
+          "Primary House: " + winner.name + " (" + winner.score + "%)\n" +
+          "Secondary House: " + runnerUp.name + " (" + runnerUp.score + "%)\n" +
+          "• Boldness/Extraversion: " + norm.E + "%\n" +
+          "• Spontaneity/Daring: " + norm.I + "%\n" +
+          "• Openness/Intellect: " + norm.O + "%\n" +
+          "• Conscientiousness: " + norm.C + "%\n" +
+          "• Agreeableness: " + norm.A + "%\n" +
+          "• Emotional Composure: " + norm.S + "%";
+        navigator.clipboard.writeText(shareText).then(() => {
+          document.getElementById("copy-feedback").textContent = "Psychometric summary copied to clipboard!";
+        });
+      };
+    }
+  </script>
+</body>
+</html>
